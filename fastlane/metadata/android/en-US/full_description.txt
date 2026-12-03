@@ -1,0 +1,24 @@
+Releasing music on Spotify, Apple Music and other platforms? StreamPack gets your files into the right format in seconds, straight from your phone. No PC, no hopping between websites, no hunting through downloads.
+
+AUDIO
+• Converts MP3, M4A, FLAC, WAV, OGG and even MP4
+• Output as FLAC, MP3 320 kbps or WAV, 44.1 kHz, 16-bit, stereo
+• Several tracks at once, for a single or a whole album
+• Spotify-ready loudness (-14 LUFS, peak max -1 dB) in one tap
+• Loudness and peak check for every track
+
+COVER ART
+• Turns any image into 3000 × 3000 px, RGB JPG, under 10 MB
+• Automatic square crop
+• Works with AI-made images, which are usually too small
+• Create your cover with AI by describing it, with no text or logos that would get your release rejected
+
+BUILT FOR DISTRIBUTORS
+Formats that work with DistroKid, RouteNote, TuneCore, CD Baby, Amuse and other distributors. A built-in checklist reminds you of the most common rejection reasons.
+
+PRIVACY
+Your tracks and images never leave your phone: conversion happens on the device. No account, no ads.
+
+Available in English, Italian, Spanish, French, German and Portuguese.
+
+StreamPack is not affiliated with Spotify, Apple, DistroKid, RouteNote, TuneCore, CD Baby or Amuse.
