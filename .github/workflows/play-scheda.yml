@@ -1,0 +1,49 @@
+name: Scheda Play
+
+# fastlane/metadata/android/ è la copia della scheda Play Store dell'app (it.controllinghub.streampack): testi e immagini per lingua.
+# - Modifichi i file e fai push su main: la scheda su Play si aggiorna da sola (solo le differenze).
+# - "esporta" (avvio manuale) riscarica nel repo la scheda com'è adesso su Play.
+# Accesso a Play senza chiavi: account play-publisher collegato a GitHub con Workload Identity.
+on:
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "sincronizza (file -> Play) oppure esporta (Play -> file)"
+        type: choice
+        default: sincronizza
+        options: [sincronizza, esporta]
+  push:
+    branches: [main]
+    paths: ["fastlane/metadata/android/**"]
+
+permissions:
+  contents: write
+  id-token: write
+
+concurrency:
+  group: scheda-play
+  cancel-in-progress: false
+
+jobs:
+  scheda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/923767709633/locations/global/workloadIdentityPools/github/providers/github
+          service_account: play-publisher@chattranslate-ci-30952.iam.gserviceaccount.com
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-api-python-client google-auth
+      - name: Scheda ${{ inputs.modo || 'sincronizza' }}
+        run: python .github/scripts/play_scheda.py "${{ inputs.modo || 'sincronizza' }}" it.controllinghub.streampack fastlane/metadata/android
+      - name: Salva l'esportazione nel repository
+        if: inputs.modo == 'esporta'
+        run: |
+          git config user.name "github-actions" && git config user.email "github-actions@users.noreply.github.com"
+          git add fastlane/metadata/android
+          git diff --cached --quiet && echo "Nessuna differenza" && exit 0
+          git commit -qm "Scheda Play: copia della scheda attuale da Play Console" && git push
+
