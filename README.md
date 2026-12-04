@@ -10,5 +10,5 @@ Converti audio e copertina negli standard di Spotify e dei distributori (DistroK
 - Verifica ISRC e UPC/EAN (cifra di controllo), tutto sul telefono
 - Web app installabile (PWA), 6 lingue, i file restano sul telefono
 
-Live: https://streampack.pages.dev · Hosting: Cloudflare Pages (`_worker.js` gestisce `/api/cover`, binding Workers AI `AI`).
+Live: https://streampack.controllinghub.com · Hosting: Cloudflare Pages (`_worker.js` gestisce `/api/cover`, binding Workers AI `AI`).
 MP3 encoding: [LAME](https://lame.sourceforge.io) (LGPL).

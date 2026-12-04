@@ -5,7 +5,7 @@
 # support.amuse.io, support.tunecore.com. Ricontrollale se cambiano.
 import html, json, os
 
-SITO = "https://streampack.pages.dev"
+SITO = "https://streampack.controllinghub.com"
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 LINGUE = ["en", "it", "es", "de", "fr", "pt"]
 SLUG = {

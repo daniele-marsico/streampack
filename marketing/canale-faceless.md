@@ -8,20 +8,20 @@ Obiettivo: Shorts e TikTok fatti con VideoGen che mostrano il prodotto all'opera
 
 ## Bio / descrizione canale
 
-> Videos made 100% with AI: no camera, no editing. Free script & hook tools 👉 streampack.pages.dev/tools
+> Videos made 100% with AI: no camera, no editing. Free script & hook tools 👉 streampack.controllinghub.com/tools
 
 ## Descrizione standard sotto ogni video
 
 ```
 Made with VideoGen (AI script → video): https://videogen.io/ai-video-generator?fp_ref=daniele-7d9afb
-Free script & hook generators: https://streampack.pages.dev/tools/
+Free script & hook generators: https://streampack.controllinghub.com/tools/
 Affiliate link: I may earn a commission at no extra cost to you.
 #aivideo #facelessyoutube #contentcreator
 ```
 
 ## Routine (20 minuti al giorno)
 
-1. Prendi uno script qui sotto, oppure generane uno su streampack.pages.dev/tools/youtube-shorts-script-generator/
+1. Prendi uno script qui sotto, oppure generane uno su streampack.controllinghub.com/tools/youtube-shorts-script-generator/
 2. Incollalo in VideoGen, formato 9:16, voce inglese, sottotitoli attivi
 3. Esporta e pubblica lo stesso video su YouTube Shorts, TikTok e Reels
 4. Nel primo commento (fissato) incolla il link ai tool

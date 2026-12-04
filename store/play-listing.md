@@ -5,8 +5,8 @@
 - Pacchetto: it.controllinghub.streampack
 - Categoria: Musica e audio
 - Email di contatto: controllinghub@gmail.com
-- Sito web: https://streampack.pages.dev
-- Privacy policy: https://streampack.pages.dev/privacy.html
+- Sito web: https://streampack.controllinghub.com
+- Privacy policy: https://streampack.controllinghub.com/privacy.html
 - Gratuita, senza pubblicità, senza acquisti in-app (per ora)
 
 ## Italiano (lingua predefinita)

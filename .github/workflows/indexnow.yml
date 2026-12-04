@@ -17,7 +17,7 @@ jobs:
       - name: Invia gli URL cambiati
         env:
           KEY: "9de1f33850176ab4c99fb93d4cc616dc"
-          SITO: "https://streampack.pages.dev"
+          SITO: "https://streampack.controllinghub.com"
           PRIMA: ${{ github.event.before }}
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -z "$PRIMA" ] || git diff --name-only "$PRIMA" HEAD | grep -q '^sitemap.xml$'; then

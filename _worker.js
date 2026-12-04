@@ -153,6 +153,12 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/google13bcbada3e5e0f65')) return new Response('google-site-verification: google13bcbada3e5e0f65.html', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+    // Indirizzo ufficiale: streampack.controllinghub.com. Le pagine aperte da streampack.pages.dev vengono
+    // reindirizzate (301) per Google e per i visitatori; le API (usate dall'app) e .well-known restano dove sono.
+    if (url.hostname === 'streampack.pages.dev' && (request.method === 'GET' || request.method === 'HEAD')
+        && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/.well-known/')) {
+      return Response.redirect('https://streampack.controllinghub.com' + url.pathname + url.search, 301);
+    }
     if (url.pathname === '/api/cover' && request.method === 'POST') return cover(request, env);
     if (url.pathname === '/api/script' && request.method === 'POST') return script(request, env);
     if (url.pathname === '/api/tool' && request.method === 'POST') return tool(request, env);

@@ -6,18 +6,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>StreamPack – Cover Art & Audio Ready for Spotify, DistroKid & Apple Music (Free)</title>
 <meta name="description" content="Free app for musicians: checks your master and cover art before upload (true peak, clipping, silence, mono, CMYK, ISRC/UPC) and fixes them: audio to WAV, FLAC or MP3 320 (44.1 kHz, 16-bit, optional -14 LUFS / -1 dBTP), cover to 3000×3000 JPG. Ready for Spotify, DistroKid, TuneCore, CD Baby. Files stay on your device.">
-<link rel="canonical" href="https://streampack.pages.dev/">
+<link rel="canonical" href="https://streampack.controllinghub.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StreamPack">
-<meta property="og:url" content="https://streampack.pages.dev/">
+<meta property="og:url" content="https://streampack.controllinghub.com/">
 <meta property="og:title" content="StreamPack – Your track, ready for every platform">
 <meta property="og:description" content="Convert audio and cover art to Spotify and distributor standards (DistroKid, RouteNote, TuneCore…), free, right from your phone.">
-<meta property="og:image" content="https://streampack.pages.dev/og-image.jpg">
+<meta property="og:image" content="https://streampack.controllinghub.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0A12">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "StreamPack", "alternateName": "StreamPack audio converter", "url": "https://streampack.pages.dev/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["MP4 to MP3, WAV, FLAC", "M4A to MP3, WAV, FLAC", "WAV to FLAC and MP3", "MP3 to WAV", "AIFF to WAV", "Batch audio conversion", "Loudness normalization -14 LUFS with -1 dBTP true peak limit", "Release readiness check: true peak, loudness range, clipping, silence, DC offset, real file format", "ISRC and UPC/EAN barcode validator", "Cover art check: CMYK, transparency, blank one-colour covers", "Album cover art resize to 3000x3000 JPG", "AI cover art generation"], "description": "Free checker and converter that gets your track and cover art ready for Spotify, Apple Music and distributors such as DistroKid, RouteNote and TuneCore. Files are processed on your device."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "StreamPack", "alternateName": "StreamPack audio converter", "url": "https://streampack.controllinghub.com/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Android, Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["MP4 to MP3, WAV, FLAC", "M4A to MP3, WAV, FLAC", "WAV to FLAC and MP3", "MP3 to WAV", "AIFF to WAV", "Batch audio conversion", "Loudness normalization -14 LUFS with -1 dBTP true peak limit", "Release readiness check: true peak, loudness range, clipping, silence, DC offset, real file format", "ISRC and UPC/EAN barcode validator", "Cover art check: CMYK, transparency, blank one-colour covers", "Album cover art resize to 3000x3000 JPG", "AI cover art generation"], "description": "Free checker and converter that gets your track and cover art ready for Spotify, Apple Music and distributors such as DistroKid, RouteNote and TuneCore. Files are processed on your device."}</script>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -681,7 +681,7 @@ $('#ai-go').onclick=async()=>{
   results.cover.forEach(x=>{if(x.url)URL.revokeObjectURL(x.url)});
   const r={id:++uid,name:'cover-ai.png',state:'work'};results.cover=[r];rerender();
   try{
-    const res=await fetch((NATIVE?'https://streampack.pages.dev':'')+'/api/cover',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});
+    const res=await fetch((NATIVE?'https://streampack.controllinghub.com':'')+'/api/cover',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt})});
     const j=await res.json().catch(()=>({}));
     if(!res.ok||!j.image){aiErr=j.error==='limit'?'lim':j.error==='busy'||j.error==='unavailable'?'busy':'fail';if(j.error==='limit')aiUse(0);throw new Error(j.error||res.status)}
     aiUse(Math.min(aiLeft()-1,j.left??AIMAX));
