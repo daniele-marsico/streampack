@@ -149,6 +149,38 @@ Keep it ${len} total, vertical 9:16 unless YouTube. No preamble, no comments.`;
   }
 }
 
+// Badge "Disponibile su Google Play" su ogni pagina del sito, nella lingua della pagina.
+// Solo sul sito: l'app non usa questo file (copy-www.mjs salta _worker.js), quindi nell'app non compare.
+// Home: sotto il sottotitolo; altre pagine: prima del footer (o in fondo se non c'è). Sulla home la lingua
+// la decide lo script della pagina (cambia <html lang>), quindi il badge la segue anche dopo.
+const PLAY = 'https://play.google.com/store/apps/details?id=it.controllinghub.streampack&utm_source=streampack-site&utm_campaign=badge';
+const BADGE = {
+  en: ['en', 'Get it on Google Play'], it: ['it', 'Disponibile su Google Play'], es: ['es', 'Disponible en Google Play'],
+  de: ['de', 'Jetzt bei Google Play'], fr: ['fr', 'Disponible sur Google Play'], pt: ['pt-br', 'Disponível no Google Play'],
+};
+const badgeSrc = (l) => `https://play.google.com/intl/en_us/badges/static/images/badges/${BADGE[l][0]}_badge_web_generic.png`;
+const BADGE_DATA = JSON.stringify(Object.fromEntries(Object.keys(BADGE).map((l) => [l, [badgeSrc(l), BADGE[l][1]]])));
+function badgeHtml(lang) {
+  const l = BADGE[lang] ? lang : 'en';
+  return `<div id="play-badge" style="text-align:center;margin:10px 0 2px"><a href="${PLAY.replace(/&/g, '&amp;')}" target="_blank" rel="noopener">`
+    + `<img src="${badgeSrc(l)}" alt="${BADGE[l][1]}" width="200" height="77" style="display:inline-block;width:200px;max-width:60%;height:auto"></a></div>`
+    + `<script>(function(){var B=${BADGE_DATA},i=document.querySelector('#play-badge img');if(!i)return;`
+    + `function u(){var b=B[(document.documentElement.lang||'en').slice(0,2)]||B.en;if(i.getAttribute('src')!==b[0]){i.src=b[0];i.alt=b[1]}}`
+    + `u();new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})})()</script>`;
+}
+function withPlayBadge(url, res) {
+  if (res.status !== 200 || !(res.headers.get('content-type') || '').includes('text/html')) return res;
+  const home = url.pathname === '/' || url.pathname === '/index.html';
+  let lang = 'en', done = false;
+  const put = (el, where) => { if (done) return; done = true; el[where](badgeHtml(lang), { html: true }); };
+  return new HTMLRewriter()
+    .on('html', { element(el) { lang = (el.getAttribute('lang') || 'en').slice(0, 2).toLowerCase(); } })
+    .on('#v-home > p.tag', { element(el) { if (home) put(el, 'after'); } })
+    .on('footer', { element(el) { if (!home) put(el, 'before'); } })
+    .on('body', { element(el) { el.onEndTag((t) => { if (!done) { done = true; t.before(badgeHtml(lang), { html: true }); } }); } })
+    .transform(res);
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -162,6 +194,7 @@ export default {
     if (url.pathname === '/api/cover' && request.method === 'POST') return cover(request, env);
     if (url.pathname === '/api/script' && request.method === 'POST') return script(request, env);
     if (url.pathname === '/api/tool' && request.method === 'POST') return tool(request, env);
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    return request.method === 'GET' ? withPlayBadge(url, res) : res;
   },
 };
